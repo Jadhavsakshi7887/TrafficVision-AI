@@ -8,13 +8,19 @@ import psycopg2
 
 app = FastAPI(title="Vehicle Analytics API")
 
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173" , "https://trafficvision-ai-tawny.vercel.app" , ],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://traffic-vision-ai-gpum.vercel.app",
+        "https://trafficvision-ai-tawny.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 
 # Database connection
