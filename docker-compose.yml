@@ -1,0 +1,36 @@
+
+services:
+
+  mediamtx:
+    image: bluenviron/mediamtx:1
+    container_name: vehicle-mediamtx
+    restart: unless-stopped
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: vehicle-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: vehicle_user
+      POSTGRES_PASSWORD: vehicle_pass
+      POSTGRES_DB: vehicle_analytics
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vehicle_user -d vehicle_analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
